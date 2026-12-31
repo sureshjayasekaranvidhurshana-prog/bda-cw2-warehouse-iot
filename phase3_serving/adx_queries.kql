@@ -1,0 +1,66 @@
+// Phase 3.2 - Azure Data Explorer queries for table warehouse_silver
+// Click inside one block, then click Run. Blank lines separate the blocks.
+
+.create-merge table warehouse_silver (
+    record_id: string,
+    product_id: string,
+    category: string,
+    Section_ID: string,
+    Shelf_ID: string,
+    event_timestamp: datetime,
+    primary_metric: real,
+    secondary_metric: real,
+    target_label: int,
+    stock_capacity: real,
+    temperature_c: real,
+    humidity_pct: real,
+    transport_delay_sec: real,
+    summary_context: string
+)
+
+// Evidence: how many records were imported, and the date range they cover
+warehouse_silver
+| summarize imported_records = count(),
+            distinct_records = count_distinct(record_id),
+            first_reading = min(event_timestamp),
+            last_reading = max(event_timestamp)
+
+// Query 1 (Aggregation): 95th percentile of stock and mean fulfilment time per warehouse
+// primary_metric = Current_Stock_Level (units); secondary_metric = Order_Fulfillment_Time_sec (seconds)
+warehouse_silver
+| where isnotnull(primary_metric) and isnotnull(secondary_metric)
+| summarize p95 = percentile(primary_metric, 95),
+            mean_time = avg(secondary_metric),
+            records = count()
+    by category
+| project warehouse = category,
+          records,
+          p95_stock_units = round(p95, 2),
+          mean_fulfilment_seconds = round(mean_time, 2)
+| order by warehouse asc
+
+// Query 2 (Search): find records by whole words in summary_context
+// summary_context is GENERATED text (built in Silver from native fields), not from Kaggle.
+// has_any matches whole terms: "A04" is a section and "P172" is a product.
+warehouse_silver
+| where summary_context has_any ("A04", "P172")
+| project event_timestamp, category, Section_ID, product_id,
+          stock_units = primary_metric, transport_delay_sec, summary_context
+| order by event_timestamp asc
+
+// Query 2, supporting evidence: how whole-term matching behaves
+// "warehouse", "stock" and "delay" are in every generated sentence, so they filter nothing out.
+// "ware" is only part of a word: has_any finds no whole term, but contains does a slower text scan.
+warehouse_silver
+| summarize all_records = count(),
+            common_words = countif(summary_context has_any ("warehouse", "stock", "delay")),
+            selective_words = countif(summary_context has_any ("A04", "P172")),
+            part_word_has_any = countif(summary_context has_any ("ware")),
+            part_word_contains = countif(summary_context contains "ware")
+
+// Query 3 (Time series): records per day and warehouse
+// event_timestamp is the ORIGINAL Kaggle Timestamp, not the Phase 2 replay time.
+warehouse_silver
+| summarize records = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc, category asc
+| render timechart with (title = "Records per day by warehouse (original timestamps)")

@@ -1,0 +1,10 @@
+line-length = 110
+
+[lint]
+select = ["E4", "E7", "E9", "F"]  # syntax errors, unused names and common mistakes
+
+[lint.per-file-ignores]
+# Databricks supplies spark, dbutils and display, and notebook cells import as they go.
+"phase1_lakehouse/*" = ["F821", "E402"]
+# The tests add the phase4_mlops folder to the path before importing from it.
+"phase4_mlops/tests/*" = ["E402"]

@@ -1,0 +1,7 @@
+azure-ai-contentsafety
+azure-ai-ml
+azure-identity
+jsonschema
+openai
+pandas
+python-dotenv

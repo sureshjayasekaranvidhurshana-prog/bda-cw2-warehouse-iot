@@ -1,0 +1,58 @@
+{
+  "model": "phi-4",
+  "attempts": 1,
+  "facts_sent": {
+    "product_id": "P172",
+    "record_count": 10,
+    "warehouses": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "first_reading": "2024-01-13 01:50:00",
+    "last_reading": "2024-01-18 08:30:00",
+    "average_stock_units": 110.1,
+    "lowest_stock_units": 8.0,
+    "average_capacity_units": 228.2,
+    "average_temperature_c": 21.4,
+    "average_transport_delay_sec": 73.5,
+    "longest_transport_delay_sec": 117.0,
+    "at_risk_records": 3,
+    "stable_records": 7,
+    "record_summaries": [
+      "Warehouse W3 section A17 shelf S23: product P172 stock 146 of capacity 278 units, temperature 22.19 C, humidity 66.25 percent, transport delay 108.0 seconds.",
+      "Warehouse W2 section A10 shelf S15: product P172 stock 25 of capacity 153 units, temperature 19.31 C, humidity 60.47 percent, transport delay 95.0 seconds.",
+      "Warehouse W2 section A13 shelf S01: product P172 stock 76 of capacity 280 units, temperature 20.36 C, humidity 41.24 percent, transport delay 114.0 seconds.",
+      "Warehouse W1 section A07 shelf S08: product P172 stock 141 of capacity 249 units, temperature 27.29 C, humidity 61.66 percent, transport delay 23.0 seconds.",
+      "Warehouse W3 section A20 shelf S13: product P172 stock 107 of capacity 222 units, temperature 23.12 C, humidity 60.0 percent, transport delay 83.0 seconds.",
+      "Warehouse W3 section A01 shelf S27: product P172 stock 165 of capacity 266 units, temperature 23.7 C, humidity 56.31 percent, transport delay 101.0 seconds.",
+      "Warehouse W3 section A19 shelf S19: product P172 stock 131 of capacity 206 units, temperature 19.45 C, humidity 55.81 percent, transport delay 117.0 seconds.",
+      "Warehouse W3 section A17 shelf S11: product P172 stock 8 of capacity 156 units, temperature 20.39 C, humidity 35.25 percent, transport delay 16.0 seconds.",
+      "Warehouse W3 section A07 shelf S09: product P172 stock 108 of capacity 195 units, temperature 20.39 C, humidity 64.28 percent, transport delay 11.0 seconds.",
+      "Warehouse W1 section A11 shelf S03: product P172 stock 194 of capacity 277 units, temperature 18.06 C, humidity 46.73 percent, transport delay 67.0 seconds."
+    ]
+  },
+  "answer": {
+    "key_findings": [
+      "Product P172 was recorded in warehouses W1, W2, and W3 from January 13 to January 18, 2024, with an average stock of 110.1 units and a lowest stock of 8.0 units.",
+      "The average capacity across the warehouses was 228.2 units, with an average temperature of 21.4\u00b0C and an average transport delay of 73.5 seconds.",
+      "There were 3 at-risk records and 7 stable records, with the longest transport delay being 117.0 seconds."
+    ],
+    "evidence_fields": [
+      "product_id",
+      "record_count",
+      "warehouses",
+      "first_reading",
+      "last_reading",
+      "average_stock_units",
+      "lowest_stock_units",
+      "average_capacity_units",
+      "average_temperature_c",
+      "average_transport_delay_sec",
+      "longest_transport_delay_sec",
+      "at_risk_records",
+      "stable_records"
+    ],
+    "recommended_action": "The manager should check the conditions and transport delays in Warehouse W3, particularly for the at-risk records."
+  }
+}

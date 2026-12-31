@@ -1,0 +1,19 @@
+name: evaluate
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff pytest pandas jsonschema openai python-dotenv
+      - name: Lint every Python file
+        run: ruff check .
+      - name: Test the JSON schema, grounding rules and prompt script
+        run: pytest phase4_mlops/tests -v
